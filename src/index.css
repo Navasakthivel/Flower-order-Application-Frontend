@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* ============================================
+   PROFESSIONAL WEDDING FLOWERS THEME
+   Using 60/30/10 Rule
+   ============================================
+   
+   60% - Background (Cream/White)
+   30% - Primary (Navy Blue) + Secondary (Soft Gray)
+   10% - Accent (Gold)
+   
+   ============================================ */
+
+:root {
+  /* Primary Colors - 30% */
+  --color-primary: #1e3a5f;
+  /* Navy Blue - Main brand color */
+  --color-primary-light: #2d5a8a;
+  /* Lighter navy for hover */
+  --color-primary-dark: #0f2744;
+  /* Darker navy for depth */
+
+  /* Secondary Colors - Part of 30% */
+  --color-secondary: #f1f5f9;
+  /* Soft gray-blue */
+  --color-secondary-dark: #e2e8f0;
+  /* Darker gray for borders */
+
+  /* Accent Color - 10% */
+  --color-accent: #d4a574;
+  /* Elegant Gold */
+  --color-accent-light: #e8c49a;
+  /* Light gold */
+  --color-accent-dark: #b8956a;
+  /* Dark gold for hover */
+
+  /* Background Colors - 60% */
+  --color-background: #fafafa;
+  /* Off-white background */
+  --color-background-warm: #fdf8f3;
+  /* Warm cream */
+  --color-surface: #ffffff;
+  /* Card backgrounds */
+
+  /* Text Colors */
+  --color-text-primary: #1a1a2e;
+  /* Dark navy-black */
+  --color-text-secondary: #4a5568;
+  /* Medium gray */
+  --color-text-muted: #718096;
+  /* Light gray */
+
+  /* Status Colors */
+  --color-success: #059669;
+  /* Green */
+  --color-warning: #d97706;
+  /* Amber */
+  --color-error: #dc2626;
+  /* Red */
+  --color-info: #2563eb;
+  /* Blue */
+}
+
+/* Body styling */
+body {
+  font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+/* Professional Button Styles */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.3);
+}
+
+/* Gold accent elements */
+.accent-gold {
+  color: var(--color-accent);
+}
+
+.bg-accent-gold {
+  background-color: var(--color-accent);
+}
+
+/* Card styling */
+.card-professional {
+  background: var(--color-surface);
+  border: 1px solid var(--color-secondary-dark);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
