@@ -1,16 +1,64 @@
-# React + Vite
+# Wedding Flowers Delivery Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+FloraMart / Wedding Flowers is a digital e-commerce system designed to streamline the bulk ordering of wedding flowers. The platform allows users (customers and shop owners) to browse catalogs, customize flower arrangements, and securely manage orders.
 
-Currently, two official plugins are available:
+## 🚀 Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Backend:** Java Spring Boot (Monolithic Architecture)
+- **Frontend:** React.js + Vite
+- **Database:** MySQL
+- **Authentication:** JWT (JSON Web Tokens)
+- **Security:** Spring Security & BCrypt
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **User Management:** Secure Registration and Login.
+- **Product Catalog:** Browse flowers with categories and prices.
+- **Customization:** Select flower types and colors.
+- **Cart & Ordering:** Bulk order placement and status tracking.
+- **Billing:** Auto-generated PDF bills.
+- **Admin Dashboard:** Manage inventory and order statuses.
 
-## Expanding the ESLint configuration
+## 🛠️ Setup Instructions
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+- Java 21+
+- Node.js & npm
+- MySQL Server
+
+### Backend Setup
+1.  Navigate to the backend directory:
+    ```bash
+    cd backend
+    ```
+2.  Configure database in `src/main/resources/application.properties`.
+3.  Run the application:
+    ```bash
+    ./mvnw spring-boot:run
+    ```
+
+### Frontend Setup
+1.  Navigate to the frontend directory:
+    ```bash
+    cd frontend
+    ```
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  Start the dev server:
+    ```bash
+    npm run dev
+    ```
+
+## 📂 Project Structure
+
+- `backend/`: Spring Boot application source code.
+- `frontend/`: React application source code.
+
+## 🤝 Contributing
+1.  Fork the repository.
+2.  Create a new branch (`git checkout -b feature-branch`).
+3.  Commit your changes.
+4.  Push to the branch.
+5.  Open a Pull Request.
