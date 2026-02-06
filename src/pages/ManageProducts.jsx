@@ -50,7 +50,8 @@ function ManageProducts() {
     }, []);
 
     // Function to get all products from backend
-    async function fetchProducts() {
+    // showToast parameter controls whether to show success message (only on manual refresh)
+    async function fetchProducts(showToast = false) {
         console.log('Fetching products from API...');
         setLoading(true);
 
@@ -62,13 +63,17 @@ function ManageProducts() {
             console.log('Products received:', data.length);
 
             setProducts(data);
+
+            // Only show toast on manual refresh
+            if (showToast) {
+                toast.success('Product list refreshed');
+            }
         } catch (error) {
             console.error('Error fetching products:', error);
             toast.error('Failed to load products');
             setProducts([]);
         } finally {
             setLoading(false);
-            if (!loading) toast.success('Product list refreshed');
         }
     }
 
@@ -314,7 +319,7 @@ function ManageProducts() {
                         </div>
                         <div className="flex space-x-2">
                             <button
-                                onClick={fetchProducts}
+                                onClick={function () { fetchProducts(true); }}
                                 className="p-3 bg-white/10 text-slate-300 rounded-xl hover:bg-white/20 transition-all border border-white/10"
                                 title="Refresh List"
                             >

@@ -238,7 +238,7 @@ function Login() {
 
                 {/* Decorative flowers */}
                 <div className="absolute top-10 left-10 text-6xl opacity-20">💐</div>
-                <div className="absolute bottom-10 right-10 text-6xl opacity-20">�</div>
+                <div className="absolute bottom-10 right-10 text-6xl opacity-20">💐</div>
 
                 <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-slate-200">
 

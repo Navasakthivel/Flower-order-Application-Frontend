@@ -53,7 +53,8 @@ function Products() {
     }, []);
 
     // Function to get products from backend API
-    async function fetchProducts() {
+    // showToast parameter controls whether to show success message (only on manual refresh)
+    async function fetchProducts(showToast = false) {
         console.log('Starting to fetch products from API...');
         setLoading(true);
 
@@ -79,6 +80,11 @@ function Products() {
             // Save products to state
             setProducts(enabledProducts);
 
+            // Only show toast on manual refresh
+            if (showToast) {
+                toast.success('Products refreshed!');
+            }
+
         } catch (error) {
             // If there's an error, show it in console and show error message
             console.error('Error fetching products:', error);
@@ -88,7 +94,6 @@ function Products() {
             // Set loading to false when done
             setLoading(false);
             console.log('Finished loading products');
-            toast.success('Products refreshed!');
         }
     }
 
@@ -189,7 +194,7 @@ function Products() {
                             Premium Wedding Flowers for Your Special Day
                         </p>
                         <button
-                            onClick={fetchProducts}
+                            onClick={function () { fetchProducts(true); }}
                             className="absolute top-0 right-0 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors"
                             title="Refresh Products"
                         >
