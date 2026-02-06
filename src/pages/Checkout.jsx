@@ -15,11 +15,11 @@ import toast from 'react-hot-toast';
 // Shop payment details - loaded from environment variables
 // Update these in the .env file when shop details change
 const SHOP_DETAILS = {
-    upiId: import.meta.env.VITE_UPI_ID || 'kaala1983@oksbi',
-    upiNumber: import.meta.env.VITE_UPI_NUMBER || '8825726953',
-    upiName: import.meta.env.VITE_UPI_NAME || 'SRI UCHIMAKALI VILAS',
-    whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '8825726953',
-    whatsappMessage: import.meta.env.VITE_WHATSAPP_MESSAGE || 'Hi! I just placed an order at SRI UCHIMAKALI VILAS.',
+    upiId: import.meta.env.VITE_UPI_ID,
+    upiNumber: import.meta.env.VITE_UPI_NUMBER,
+    upiName: import.meta.env.VITE_UPI_NAME,
+    whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER,
+    whatsappMessage: import.meta.env.VITE_WHATSAPP_MESSAGE,
 };
 
 // Occasions configuration
@@ -168,6 +168,18 @@ function Checkout() {
         // Only require transaction ID if advance amount > 0
         if (advanceAmount > 0 && !transactionId) {
             toast.error('Please enter your payment transaction ID');
+            return;
+        }
+
+        // Validate transaction ID is exactly 12 digits
+        if (advanceAmount > 0 && transactionId.length !== 12) {
+            toast.error('Transaction ID must be exactly 12 digits');
+            return;
+        }
+
+        // Validate transaction ID contains only numbers
+        if (advanceAmount > 0 && !/^\d{12}$/.test(transactionId)) {
+            toast.error('Transaction ID must contain only numbers');
             return;
         }
 
@@ -324,8 +336,13 @@ function Checkout() {
                                     <input
                                         type="text"
                                         value={transactionId}
-                                        onChange={function (e) { setTransactionId(e.target.value); }}
+                                        onChange={function (e) {
+                                            // Only allow digits and max 12 characters
+                                            const value = e.target.value.replace(/\D/g, '').slice(0, 12);
+                                            setTransactionId(value);
+                                        }}
                                         disabled={advanceAmount === 0}
+                                        maxLength={12}
                                         className={"w-full px-4 py-3 border-2 border-rose-300 rounded-xl focus:ring-2 focus:ring-rose-400 focus:border-rose-400 outline-none transition-all bg-white text-lg font-mono" + (advanceAmount === 0 ? " bg-gray-100 cursor-not-allowed" : "")}
                                         placeholder={advanceAmount === 0 ? "Not required - No advance payment" : "Enter 12-digit UPI Ref No."}
                                     />
