@@ -12,14 +12,14 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import toast from 'react-hot-toast';
 
-// Shop payment details
-// Update these when shop details change
+// Shop payment details - loaded from environment variables
+// Update these in the .env file when shop details change
 const SHOP_DETAILS = {
-    upiId: 'kaala1983@oksbi',
-    upiNumber: '8825726953',
-    upiName: 'SRI UCHIMAKALI VILAS',
-    whatsappNumber: '8825726953',
-    whatsappMessage: 'Hi! I just placed an order at SRI UCHIMAKALI VILAS.',
+    upiId: import.meta.env.VITE_UPI_ID || 'kaala1983@oksbi',
+    upiNumber: import.meta.env.VITE_UPI_NUMBER || '8825726953',
+    upiName: import.meta.env.VITE_UPI_NAME || 'SRI UCHIMAKALI VILAS',
+    whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '8825726953',
+    whatsappMessage: import.meta.env.VITE_WHATSAPP_MESSAGE || 'Hi! I just placed an order at SRI UCHIMAKALI VILAS.',
 };
 
 // Occasions configuration

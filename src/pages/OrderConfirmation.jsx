@@ -128,10 +128,10 @@ const OrderConfirmation = () => {
                                 Please make payment using one of the following methods:
                             </p>
                             <ul className="text-rose-600 space-y-2 text-sm">
-                                <li>• UPI: <span className="font-mono font-semibold">sriuchimakali@upi</span></li>
-                                <li>• Bank Transfer: SRI UCHIMAKALI VILAS</li>
-                                <li>• Account: 1234567890</li>
-                                <li>• IFSC: SBIN0001234</li>
+                                <li>• UPI: <span className="font-mono font-semibold">{import.meta.env.VITE_UPI_ID || 'kaala1983@oksbi'}</span></li>
+                                <li>• Bank Transfer: {import.meta.env.VITE_BANK_NAME || 'SRI UCHIMAKALI VILAS'}</li>
+                                <li>• Account: {import.meta.env.VITE_BANK_ACCOUNT || '1234567890'}</li>
+                                <li>• IFSC: {import.meta.env.VITE_BANK_IFSC || 'SBIN0001234'}</li>
                             </ul>
                         </div>
 
